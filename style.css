@@ -1,0 +1,164 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', sans-serif;
+    overflow: hidden;
+    background: #000;
+}
+
+/* 场景容器 */
+.scene-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 动画背景 */
+.animated-background {
+    width: 200%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: transform 60s linear;
+}
+
+/* 背景样式 - 根据角色切换 */
+.bg-frieren {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.bg-natsume {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.bg-kimetsu {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+/* 角色容器 */
+.character-container {
+    position: absolute;
+    left: 10%;
+    bottom: 20%;
+    width: 200px;
+    height: 200px;
+    z-index: 10;
+}
+
+.character {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    transition: all 0.5s ease;
+}
+
+/* 角色显示 */
+.character-frieren::after {
+    content: '✨';
+}
+
+.character-natsume::after {
+    content: '🐱';
+}
+
+.character-kimetsu::after {
+    content: '⚔️';
+}
+
+/* 单词显示区域 */
+.word-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    z-index: 20;
+    max-width: 80%;
+}
+
+.word-display.show {
+    opacity: 1;
+}
+
+/* 英文单词 */
+.word-english {
+    font-size: 72px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+    margin-bottom: 20px;
+}
+
+/* 中文释义 */
+.word-chinese {
+    font-size: 36px;
+    color: #ffe5b4;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* 记忆提示 */
+.memory-tip {
+    font-size: 24px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 15px 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    display: inline-block;
+    max-width: 600px;
+}
+
+/* 背景移动动画 */
+@keyframes moveBackground {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.animated-background.moving {
+    animation: moveBackground 60s linear infinite;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .word-english {
+        font-size: 48px;
+    }
+
+    .word-chinese {
+        font-size: 28px;
+    }
+
+    .memory-tip {
+        font-size: 18px;
+        padding: 10px 20px;
+    }
+
+    .character-container {
+        width: 120px;
+        height: 120px;
+    }
+
+    .character {
+        font-size: 50px;
+    }
+}
